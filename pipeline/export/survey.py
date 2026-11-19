@@ -6,11 +6,20 @@ from pipeline.common.paths import EXPORT_DIR, REPO_ROOT, REVIEW_DIR
 FIRMS_MASTER = EXPORT_DIR / "firms_master.csv"
 ASSIGNMENT = EXPORT_DIR / "assignment.csv"
 SECTOR_SENTENCES = REVIEW_DIR / "sector_sentences_draft_2026-11-15.csv"
-PASSPHRASES = EXPORT_DIR / "firm_report_links_aleksandra_2026-11-15.xlsx"
-REPORT_URL = "https://greenclaims.2d4d.eu/#/firm/{firm_id}"
-TEST_FIRM = "FDUMMY"
-SURVEY_NAME = "survey_firms_2026-11-15"
-TEXT_COLUMNS = ["Partita IVA", "Codice fiscale", "Codice ATECO", "Divisione ATECO", "Numero di telefono"]
+ACCESS_CODES = EXPORT_DIR / "firm_codes_aleksandra_2026-11-16.csv"
+ACCESS_CODE = r"\d{7}"
+CONTACTS = EXPORT_DIR / "contacts_2026-11-19.csv"
+SURVEY_NAME = "survey_firms_2026-11-19"
+TEXT_COLUMNS = [
+    "Codice di accesso al report",
+    "Partita IVA",
+    "Codice fiscale",
+    "Codice ATECO",
+    "Divisione ATECO",
+    "Numero di telefono",
+    "Telefono principale dal sito",
+    "Altri telefoni dal sito",
+]
 COLUMNS = {
     "firm_id": "ID impresa",
     "bvd_id": "BvD ID",
@@ -27,18 +36,26 @@ COLUMNS = {
     "size": "Dimensione",
     "employees": "Numero addetti",
     "phone": "Numero di telefono",
+    "orbis_phone_missing": "Telefono mancante in Orbis",
+    "site_phone": "Telefono principale dal sito",
+    "other_phones": "Altri telefoni dal sito",
+    "site_email": "Email principale dal sito",
+    "other_emails": "Altre email dal sito",
+    "site_pec": "PEC dal sito",
+    "site": "Sito web",
     "referente": "Nome referente",
     "arm": "Trattamento",
     "sector_sentence": "Frase settoriale",
-    "passphrase": "Codice di accesso al report",
-    "report_link": "Link al report",
+    "code": "Codice di accesso al report",
+    "link": "Link al report",
 }
 
 
-def passphrases() -> pd.DataFrame:
-    table = pd.read_excel(PASSPHRASES, sheet_name="Firms", dtype=str)
-    table = table[table["Firm ID"] != TEST_FIRM]
-    return table.rename(columns={"Firm ID": "firm_id", "Passphrase": "passphrase"})[["firm_id", "passphrase"]]
+def access_codes() -> pd.DataFrame:
+    table = pd.read_csv(ACCESS_CODES, dtype=str, keep_default_na=False, usecols=["firm_id", "link", "code"])
+    if not table.code.str.fullmatch(ACCESS_CODE).all():
+        raise SystemExit(f"access codes not all {ACCESS_CODE}; leading zeros lost?")
+    return table
 
 
 def sector_sentences() -> dict[str, str]:
@@ -46,13 +63,25 @@ def sector_sentences() -> dict[str, str]:
     return dict(zip(table.Division, table["Frase settoriale (draft)"], strict=True))
 
 
+def contacts() -> pd.DataFrame:
+    table = pd.read_csv(
+        CONTACTS,
+        dtype=str,
+        keep_default_na=False,
+        usecols=["firm_id", "phone", "other_phones", "email", "other_emails", "email_pec"],
+    )
+    return table.rename(columns={"phone": "site_phone", "email": "site_email", "email_pec": "site_pec"})
+
+
 def build() -> pd.DataFrame:
     firms = pd.read_csv(FIRMS_MASTER, dtype=str, keep_default_na=False)
     firms = firms[firms.firm_id != ""]
     assignment = pd.read_csv(ASSIGNMENT, dtype=str, usecols=["bvd_id", "size", "arm"])
     table = firms.merge(assignment, on="bvd_id", how="inner", validate="1:1")
-    table = table.merge(passphrases(), on="firm_id", how="left", validate="1:1")
-    table["report_link"] = table.firm_id.map(lambda firm_id: REPORT_URL.format(firm_id=firm_id))
+    table = table.merge(access_codes(), on="firm_id", how="left", validate="1:1")
+    table = table.merge(contacts(), on="firm_id", how="left", validate="1:1").fillna({"site_phone": ""})
+    table["site"] = table.website.where(table.website.ne(""), table.domain)
+    table["orbis_phone_missing"] = table.phone.eq("").map({True: "sì", False: "no"})
     table["sector_sentence"] = table.ateco_division.str.zfill(2).map(sector_sentences())
     table["referente"] = ""
     table["ateco_hand_coded"] = table.ateco_hand_coded.map({"True": "sì", "False": "no"})

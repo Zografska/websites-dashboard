@@ -73,9 +73,9 @@ Run in this order:
 | `ids` | `firm_id` F00001… (random order, seed 20261114, never renumbered), `crawl_id` `<firm_id>-C01`, `claim_id` `<firm_id>-` + 6 characters of the sha256 of the normalised quote | `data/export/firm_ids.csv` |
 | `master` again | adds the IDs and reasons to the master tables | same files |
 | `firms-json` | the dashboard file, schema 1.1, checked before writing | `data/export/firms.json` |
-| `survey` | survey firm list in Italian: Orbis fields, arm, sector sentence (by ATECO division), passphrase and report link | `data/export/survey_firms_<date>.csv`, `.xlsx` |
+| `survey` | survey firm list in Italian: Orbis fields, arm, sector sentence (by ATECO division), access code and report link | `data/export/survey_firms_<date>.csv`, `.xlsx` |
 
-The survey step reads the passphrases from Aleksandra's file (`data/export/firm_report_links_aleksandra_2026-11-15.xlsx`) and the sector sentences from `data/review/sector_sentences_draft_2026-11-15.csv`. Do not re-run `randomize` or `ids` with another seed once the files are shared.
+The survey step reads the access codes and report links from Aleksandra's file (`data/export/firm_codes_aleksandra_2026-11-16.csv`; 7 digits, read as text to keep leading zeros) and the sector sentences from `data/review/sector_sentences_draft_2026-11-15.csv`. Do not re-run `randomize` or `ids` with another seed once the files are shared.
 
 ## Claim IDs
 
