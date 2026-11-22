@@ -85,7 +85,8 @@
     --destructive: oklch(0.577 0.245 27.325);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
-    --ring: #e74e1e;
+    /* Keyboard focus in the institutional blue: orange read as an alert next to the traffic lights. */
+    --ring: #295fa9;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -127,4 +128,13 @@
   h1, h2 {
     color: var(--link);
     }
+}
+
+/* Keyboard focus: one crisp 2px outline, no glow. Unlayered so it beats the shadcn
+   ring-[3px] / ring-ring/50 utilities without editing those files. Offset 0 lets the
+   outline merge with a focus-visible:border-ring border into a single line. */
+:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 0 !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
 }
