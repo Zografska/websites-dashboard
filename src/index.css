@@ -108,8 +108,9 @@
     --light-green: #16a34a;
     --light-green-text: #15803d;
     --light-none: #d4d4d8;
-    --banner: #fef3c7;
-    --banner-foreground: #451a03;
+    /* Neutral grey: the disclaimer stays visible without reading as an alarm (and yellow already means "clarify"). */
+    --banner: #f1f1f3;
+    --banner-foreground: #3f3f46;
 }
 
 @layer base {

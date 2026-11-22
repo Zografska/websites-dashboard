@@ -8,9 +8,9 @@ import { track } from '@/lib/analytics'
 import { claimLight, type AreaSummary, type ReviewSummary } from '@/lib/areas'
 import { claimSuffix } from '@/lib/claimId'
 import { sourceLabel } from '@/lib/format'
-import { AREAS, type Area } from '@/lib/types'
+import { AREAS, type Area, type AreaLight } from '@/lib/types'
 import { cn } from '@/lib/utils'
-import { AreaBar, LightDot, LightLabel } from './Light'
+import { LightDot, LightLabel } from './Light'
 import { lightColor, lightTextColor } from './lightStyle'
 
 type Props = {
@@ -46,27 +46,40 @@ export function OverviewTab({ summaries, review, focus, onFocus, onSeeAll }: Pro
   )
 }
 
+/** One rating card: the headline plus a tile per light (the old separate bar repeated the same counts). */
 function StatCards({ review }: { review: ReviewSummary }) {
   const t = useT()
   const total = AREAS.length
-  const card = 'rounded-xl border p-4'
-  const small = (label: string, n: number, note: string, testId: string) => (
-    <div className={card} data-testid={testId}>
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 text-3xl font-semibold tabular-nums">{n}</p>
-      <p className="mt-1 text-xs text-muted-foreground">{note}</p>
-    </div>
-  )
+  const tiles: [AreaLight, string, number][] = [
+    ['red', t.overview.redAreas, review.red],
+    ['yellow', t.overview.yellowAreas, review.yellow],
+    ['green', t.overview.greenAreas, review.green],
+  ]
   return (
-    <div className="grid grid-cols-3 gap-3 lg:grid-cols-[2fr_1fr_1fr_1fr]">
-      <div className={cn(card, 'col-span-3 space-y-3 lg:col-span-1')} data-testid="review-summary">
-        <p className="text-2xl font-semibold tracking-tight">{t.review.merit(review.merit, total)}</p>
-        <AreaBar lights={review.lights} label={`${t.review.merit(review.merit, total)}: ${t.review.detail(review.red, review.yellow)}`} />
+    <section className="space-y-4 rounded-xl border p-4 tab:p-6" data-testid="review-summary">
+      <p className="text-2xl font-semibold tracking-tight">{t.review.merit(review.merit, total)}</p>
+      <div className="grid grid-cols-3 gap-2 tab:gap-3">
+        {tiles.map(([light, label, n]) => (
+          <div
+            key={light}
+            data-testid={`${light}-areas`}
+            data-light={light}
+            className="rounded-lg border p-3 tab:p-4"
+            // Tinted fill, not the full colour: keeps dark text readable on all three (esp. yellow).
+            style={{
+              backgroundColor: `color-mix(in srgb, ${lightColor(light)} 16%, white)`,
+              borderColor: `color-mix(in srgb, ${lightColor(light)} 45%, white)`,
+            }}
+          >
+            <p className="text-sm font-medium" style={{ color: lightTextColor(light) }}>
+              {label}
+            </p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums">{n}</p>
+            <p className="mt-1 text-xs text-foreground/70">{t.light.action[light]}</p>
+          </div>
+        ))}
       </div>
-      {small(t.overview.redAreas, review.red, t.light.action.red, 'red-areas')}
-      {small(t.overview.yellowAreas, review.yellow, t.light.action.yellow, 'yellow-areas')}
-      {small(t.overview.greenAreas, review.green, t.light.action.green, 'green-areas')}
-    </div>
+    </section>
   )
 }
 
@@ -119,7 +132,11 @@ function AreaPanel({ summary, onSeeAll }: { summary: AreaSummary; onSeeAll: () =
   const step = (direction: 'prev' | 'next') => {
     const next = direction === 'prev' ? index - 1 : index + 1
     setIndex(next)
-    track('example_stepped', { area: summary.area, direction, index: next + 1 }) // 1-based, as shown ("2 of 5")
+    track('example_stepped', {
+      area: summary.area,
+      direction,
+      index: next + 1,
+    }) // 1-based, as shown ("2 of 5")
   }
 
   return (
@@ -153,7 +170,12 @@ function AreaPanel({ summary, onSeeAll }: { summary: AreaSummary; onSeeAll: () =
               href={claim.source_url}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => track('source_clicked', { claim: claimSuffix(claim.claim_id), from: 'overview' })}
+              onClick={() =>
+                track('source_clicked', {
+                  claim: claimSuffix(claim.claim_id),
+                  from: 'overview',
+                })
+              }
               className="block text-sm break-all text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
             >
               {sourceLabel(claim.source_url)} ↗

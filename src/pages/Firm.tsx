@@ -1,3 +1,4 @@
+import { InfoIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ClaimDrawer } from '@/components/ClaimDrawer'
@@ -19,10 +20,14 @@ import { NO_FILTERS, toSearch, withParams, writeFilters } from '@/lib/filters'
 import type { Area, Firm as FirmData } from '@/lib/types'
 import NotFound from './NotFound'
 
-type FirmLocationState = { homeSearch?: string; drawerFromList?: boolean } | null
+type FirmLocationState = {
+  homeSearch?: string
+  drawerFromList?: boolean
+} | null
 
 const TABS = ['overview', 'claims', 'how'] as const
 type Tab = (typeof TABS)[number]
+const CONTENT_TABS = ['overview', 'claims'] as const satisfies readonly Tab[]
 
 export default function Firm() {
   const { firmId = '' } = useParams()
@@ -97,12 +102,18 @@ function FirmView({ firm, homeSearch }: { firm: FirmData; homeSearch: string }) 
             <p className="text-sm text-muted-foreground">{t.firm.noCrawl}</p>
           ) : (
             <Tabs value={tab} onValueChange={setTab} className="gap-6">
+              {/* Results tabs on the left; the reading guide sits apart on the right, since it is instructions, not content. */}
               <TabsList variant="line" className="w-full justify-start overflow-x-auto border-b pb-1">
-                {TABS.map((id) => (
+                {CONTENT_TABS.map((id) => (
                   <TabsTrigger key={id} value={id} className="flex-none px-2 text-sm tab:px-3 tab:text-base">
                     {t.firm.tabs[id]}
                   </TabsTrigger>
                 ))}
+                <TabsTrigger value="how" className="ml-auto flex-none rounded-full border-border! px-3 text-sm after:hidden data-active:border-foreground/40! data-active:bg-muted!">
+                  <InfoIcon aria-hidden />
+                  {/* Icon-only on phones so it fits beside the two content tabs. */}
+                  <span className="sr-only tab:not-sr-only">{t.firm.tabs.how}</span>
+                </TabsTrigger>
               </TabsList>
               <TabsContent value="overview">
                 <OverviewTab summaries={summaries} review={review} focus={focus} onFocus={selectArea} onSeeAll={seeAll} />

@@ -40,7 +40,7 @@ export function FirmHeader({ firm }: { firm: Firm }) {
         </div>
       </div>
 
-      <div className="flex gap-3 px-4 py-3 text-sm tab:px-6" style={{ backgroundColor: 'var(--banner)', color: 'var(--banner-foreground)' }} data-testid="preliminary-banner">
+      <div className="flex gap-3 border-t px-4 py-3 text-sm tab:px-6" style={{ backgroundColor: 'var(--banner)', color: 'var(--banner-foreground)' }} data-testid="preliminary-banner">
         <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
         <p>
           <strong>{t.firm.banner}</strong> {t.firm.bannerBody}
