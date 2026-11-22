@@ -35,6 +35,18 @@ test.describe('claim drawer', () => {
     await expect(drawer(page).getByTestId('confidence')).toContainText('not legal severity')
   })
 
+  test('legal reference and metadata sit in a closed "More details" section', async ({ page }) => {
+    const claim = loadFixture().firms[0].claims.find((c) => c.legal_ref)!
+    await openUnlocked(page, `#/firm/F001?claim=${claim.claim_id}`)
+    const legal = drawer(page).getByTestId('legal-ref')
+    await expect(drawer(page).getByRole('link', { name: /bosconova\.example/ })).toBeVisible() // Source stays open
+    await expect(legal).toBeHidden()
+    await expect(drawer(page).getByTestId('confidence')).toBeHidden()
+    await drawer(page).getByText('More details').click()
+    await expect(legal).toBeVisible()
+    await expect(drawer(page).getByTestId('confidence')).toBeVisible()
+  })
+
   test('Escape on a deep-linked drawer removes the param', async ({ page }) => {
     const claim = loadFixture().firms[0].claims[0]
     await openUnlocked(page, `#/firm/F001?claim=${claim.claim_id}`)

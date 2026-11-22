@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { Badge } from '@/components/ui/badge'
-import { XIcon } from 'lucide-react'
+import { ChevronRightIcon, XIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
@@ -165,31 +165,40 @@ function DrawerBody({ claim, firm }: { claim: Claim; firm: Firm }) {
             {latest && <p className="text-xs text-muted-foreground">{t.drawer.scraped(formatDate(latest.crawled_at, locale))}</p>}
           </Section>
 
-          {claim.legal_ref && (
-            <Section title={t.drawer.legalRef}>
-              <p className="text-sm" data-testid="legal-ref">
-                {legalRefLabel(claim.legal_ref, locale)}
-              </p>
-              <p className="text-xs text-muted-foreground">{t.drawer.legalNote}</p>
-            </Section>
-          )}
+          {/* Legal mapping and detector metadata: closed by default, one click away. */}
+          <details className="group border-t pt-3" data-testid="drawer-more">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase hover:text-foreground [&::-webkit-details-marker]:hidden">
+              <ChevronRightIcon className="size-3.5 transition-transform group-open:rotate-90" aria-hidden />
+              {t.drawer.more}
+            </summary>
+            <div className="mt-3 space-y-4">
+              {claim.legal_ref && (
+                <Section title={t.drawer.legalRef}>
+                  <p className="text-sm" data-testid="legal-ref">
+                    {legalRefLabel(claim.legal_ref, locale)}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{t.drawer.legalNote}</p>
+                </Section>
+              )}
 
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-            <dt className="text-muted-foreground">{t.drawer.category}</dt>
-            <dd>{categoryLabel(claim.category, locale)}</dd>
-            <dt className="text-muted-foreground" title={t.confidence.tooltip}>
-              {t.confidence.heading}
-            </dt>
-            <dd data-testid="confidence">
-              {t.confidence.label[claim.confidence]} <span className="text-xs text-muted-foreground">({t.confidence.tooltip.toLowerCase()})</span>
-            </dd>
-            {claim.gray_zone !== null && (
-              <>
-                <dt className="text-muted-foreground">{t.drawer.grayZone}</dt>
-                <dd className="font-mono">{claim.gray_zone}</dd>
-              </>
-            )}
-          </dl>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+                <dt className="text-muted-foreground">{t.drawer.category}</dt>
+                <dd>{categoryLabel(claim.category, locale)}</dd>
+                <dt className="text-muted-foreground" title={t.confidence.tooltip}>
+                  {t.confidence.heading}
+                </dt>
+                <dd data-testid="confidence">
+                  {t.confidence.label[claim.confidence]} <span className="text-xs text-muted-foreground">({t.confidence.tooltip.toLowerCase()})</span>
+                </dd>
+                {claim.gray_zone !== null && (
+                  <>
+                    <dt className="text-muted-foreground">{t.drawer.grayZone}</dt>
+                    <dd className="font-mono">{claim.gray_zone}</dd>
+                  </>
+                )}
+              </dl>
+            </div>
+          </details>
         </div>
       </div>
     </>

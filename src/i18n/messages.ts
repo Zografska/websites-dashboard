@@ -185,6 +185,7 @@ const en = {
     legalNote: 'Indicative mapping, not a legal assessment.',
     grayZone: 'Gray zone',
     category: 'Category',
+    more: 'More details',
   },
 
   notFound: {
@@ -397,6 +398,7 @@ const it: Messages = {
     legalNote: 'Corrispondenza indicativa, non una valutazione legale.',
     grayZone: 'Zona grigia',
     category: 'Categoria',
+    more: 'Altri dettagli',
   },
 
   notFound: {
