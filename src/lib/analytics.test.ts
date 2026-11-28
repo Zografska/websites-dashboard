@@ -140,9 +140,10 @@ describe('allowlistProperties', () => {
 })
 
 describe('subjectOf', () => {
-  it('needs exactly one firm with a subject_id', () => {
+  it('needs exactly one firm; uses its subject_id, else its firm_id', () => {
     expect(subjectOf(dataFile())).toBeNull()
-    expect(subjectOf(dataFile([f006()]))).toBeNull()
+    expect(subjectOf(dataFile([f006(), { ...f006(), firm_id: 'F007' }]))).toBeNull()
+    expect(subjectOf(dataFile([f006()]))).toEqual({ subject_id: f006().firm_id, is_test: false })
     expect(subjectOf(dataFile([{ ...f006(), subject_id: 'ABCDEFGH2345' }]))).toEqual(SUBJECT)
     expect(subjectOf(dataFile([{ ...f006(), subject_id: 'ABCDEFGH2345', is_test: true }]))).toEqual({ ...SUBJECT, is_test: true })
   })
@@ -151,7 +152,7 @@ describe('subjectOf', () => {
 describe('test mode', () => {
   it('tracks any data file under a fixed test subject, always flagged is_test', () => {
     expect(subjectOf(dataFile(), true)).toEqual({ subject_id: TEST_SUBJECT_ID, is_test: true })
-    expect(subjectOf(dataFile([f006()]), true)).toEqual({ subject_id: TEST_SUBJECT_ID, is_test: true })
+    expect(subjectOf(dataFile([f006()]), true)).toEqual({ subject_id: f006().firm_id, is_test: true })
     expect(subjectOf(dataFile([{ ...f006(), subject_id: 'ABCDEFGH2345' }]), true)).toEqual({ ...SUBJECT, is_test: true })
   })
 

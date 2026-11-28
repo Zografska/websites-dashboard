@@ -113,14 +113,17 @@ export const TEST_SUBJECT_ID = 'TESTMODE'
 
 /**
  * The firm the unlocked data stands for, or `null`. Tracking needs the data to hold exactly one
- * firm with a `subject_id` (per-firm access, §3); a file with several firms is never tracked.
+ * firm (per-firm access, §3); a file with several firms is never tracked. The subject is the
+ * firm's `subject_id` if it has one, otherwise its `firm_id`: the real per-firm files carry no
+ * `subject_id`, and the firm_id → company table is kept offline. Either way it is read from the
+ * decrypted data, so only someone who entered the code can produce events for a firm.
  *
- * In test mode any file is tracked, under a fixed test subject if it has none, and always
- * flagged `is_test`.
+ * In test mode any file is tracked, under a fixed test subject if it holds several firms, and
+ * always flagged `is_test`.
  */
 export function subjectOf(data: DataFile, testMode = false): Subject | null {
   const firm = data.firms.length === 1 ? data.firms[0] : undefined
-  if (firm?.subject_id) return { subject_id: firm.subject_id, is_test: testMode || firm.is_test === true }
+  if (firm) return { subject_id: firm.subject_id || firm.firm_id, is_test: testMode || firm.is_test === true }
   return testMode ? { subject_id: TEST_SUBJECT_ID, is_test: true } : null
 }
 

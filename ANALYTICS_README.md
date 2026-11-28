@@ -8,7 +8,7 @@ Nothing is sent, and the PostHog library is not even downloaded, unless all of t
 
 1. The site was built with a PostHog key (the deployed site, once the `POSTHOG_KEY` variable is set).
 2. The visitor unlocked the report with the passphrase.
-3. The unlocked data is for exactly one firm and carries a `subject_id`.
+3. The unlocked data is for exactly one firm. Its `subject_id` is sent if the file has one, otherwise its `firm_id` (the real per-firm files have only `firm_id`).
 4. The visitor clicked **Accept** on the banner (or on the privacy page).
 
 If the visitor declines, closes the banner, or later withdraws consent, nothing is sent.
@@ -17,7 +17,7 @@ If the visitor declines, closes the banner, or later withdraws consent, nothing 
 
 A build made with `VITE_ANALYTICS_TEST=1` next to the key is in test mode. It is meant for local builds and anything that is not the study site.
 
-- Condition 3 is dropped: any data file is tracked, including the 40-firm demo file. If the file has no `subject_id`, events carry the fixed subject `TESTMODE`.
+- Condition 3 is dropped: any data file is tracked, including the 40-firm demo file. If the file holds several firms, events carry the fixed subject `TESTMODE`.
 - Every event has `is_test: true`, so the analysis ignores it.
 - The page footer shows "Tracking: test mode".
 - Consent still applies: nothing is sent before Accept.
@@ -92,7 +92,7 @@ The shared link is the firm's report link, without the access code. The link its
 
 | Detail | What it is |
 |---|---|
-| `subject_id` | The pseudonymous code that stands for the firm |
+| `subject_id` | The pseudonymous code that stands for the firm: its `firm_id` unless the file sets a separate `subject_id` |
 | `visit_id` | A random ID made when the page loads; a reload gives a new one |
 | `seq` | A counter within the visit (1, 2, 3 …), useful for spotting lost events |
 | `schema_v` | Version of this event list |
