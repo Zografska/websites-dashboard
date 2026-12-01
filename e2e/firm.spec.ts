@@ -24,8 +24,7 @@ test.describe('overview', () => {
     await expect(page.getByTestId('area-item').first()).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByTestId('area-example').locator('blockquote[lang="it"]')).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Why it was flagged' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'What to verify internally' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Suggested first action' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'General advice' })).toBeVisible()
   })
 
   test('selecting an area writes focus= and steps through its examples', async ({ page }) => {
@@ -122,7 +121,7 @@ test.describe('edge firms', () => {
     await expect(page.getByTestId('area-item').filter({ hasText: 'None found' })).toHaveCount(5)
     await expect(page.getByTestId('area-empty')).toBeVisible()
     await page.getByRole('tab', { name: 'Claim examples' }).click()
-    await expect(page.getByText('No claims detected in the sampled pages.')).toBeVisible()
+    await expect(page.getByText('No claims detected in the analysed pages.')).toBeVisible()
   })
 
   test('F002 has no red area and opens on the first yellow one', async ({ page }) => {

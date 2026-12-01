@@ -26,13 +26,25 @@ test.describe('claim drawer', () => {
     await expect(drawer(page).locator('[lang="it"]').first()).toHaveText(text)
   })
 
-  test('shows the light, area, scope, scrape date and confidence', async ({ page }) => {
+  test('shows the light, area, scrape date and confidence', async ({ page }) => {
     const claim = loadFixture().firms[0].claims[0]
     await openUnlocked(page, `#/firm/F001?claim=${claim.claim_id}`)
     await expect(drawer(page).getByTestId('light')).toHaveAttribute('data-light', claimLight(claim))
     await expect(drawer(page).getByTestId('area-chip')).toBeVisible()
     await expect(drawer(page).getByText(/^Scraped \d+ \w{3} 2026$/)).toBeVisible()
     await expect(drawer(page).getByTestId('confidence')).toContainText('not legal severity')
+  })
+
+  test('legal reference and metadata sit in a closed "More details" section', async ({ page }) => {
+    const claim = loadFixture().firms[0].claims.find((c) => c.legal_ref)!
+    await openUnlocked(page, `#/firm/F001?claim=${claim.claim_id}`)
+    const legal = drawer(page).getByTestId('legal-ref')
+    await expect(drawer(page).getByRole('link', { name: /bosconova\.example/ })).toBeVisible() // Source stays open
+    await expect(legal).toBeHidden()
+    await expect(drawer(page).getByTestId('confidence')).toBeHidden()
+    await drawer(page).getByText('More details').click()
+    await expect(legal).toBeVisible()
+    await expect(drawer(page).getByTestId('confidence')).toBeVisible()
   })
 
   test('Escape on a deep-linked drawer removes the param', async ({ page }) => {
@@ -50,12 +62,13 @@ test.describe('claim drawer', () => {
     await expect(drawer(page)).toHaveCount(0)
   })
 
-  test('F012 shows "Not yet mapped" for a claim without legal refs', async ({ page }) => {
+  test('F012 hides the legal reference for a claim without one', async ({ page }) => {
     const claim = loadFixture()
       .firms.find((f) => f.firm_id === 'F012')!
-      .claims.find((c) => c.legal_ref.ucpd === null && c.legal_ref.codice_consumo === null)!
+      .claims.find((c) => c.legal_ref === undefined)!
     await openUnlocked(page, `#/firm/F012?claim=${claim.claim_id}`)
-    await expect(drawer(page).getByTestId('legal-ref')).toHaveText('Not yet mapped')
+    await expect(drawer(page)).toBeVisible()
+    await expect(drawer(page).getByTestId('legal-ref')).toHaveCount(0)
   })
 
   test('the context snippet highlights the claim', async ({ page }) => {

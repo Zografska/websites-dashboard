@@ -9,8 +9,11 @@ type AreaText = { title: string; subtitle: string; guidance: string }
 const en = {
   appTitle: 'Firm Claims Dashboard',
   disclaimer: 'Research prototype. Automated detection, not a legal assessment.',
+  footer: {
+    contacts: 'Contacts',
+  },
   loading: 'Loading',
-  nav: { methodology: 'Methodology', lock: 'Lock', language: 'Language' },
+  nav: { home: 'Home', university: 'Centro Euro-Mediterraneo sui Cambiamenti Climatici (CMCC), website', methodology: 'Methodology', lock: 'Lock', language: 'Language', privacy: 'Measurement preferences', testMode: 'Tracking: test mode' },
 
   gate: {
     prompt: 'Enter the passcode to view the data.',
@@ -22,6 +25,8 @@ const en = {
   errors: {
     fileTitle: "Couldn't load the data",
     dataTitle: "The data can't be displayed",
+    noFirmTitle: 'Open your personal link',
+    noFirm: 'This report is opened with the personal link sent to each firm. Open that link, then enter the passphrase you received.',
     notFound: 'Data file not found (data/firms.enc).',
     invalidFile: 'Data file is not a valid encrypted file.',
     invalidJson: 'Decrypted data is not valid JSON.',
@@ -105,7 +110,14 @@ const en = {
   firm: {
     allFirms: '← All firms',
     eyebrow: 'Green claims screening',
-    sample: 'Public website sample',
+    sample: 'Pages analysed from the public website',
+    share: {
+      button: 'Share',
+      title: (name: string) => `Environmental claims report: ${name}`,
+      text: "Report on the environmental claims found on the firm's website. The access code is needed to open it.",
+      copied: 'Link copied',
+      failed: "Couldn't copy the link",
+    },
     noCrawl: 'No successful scrape yet.',
     partial: (pages: number) => `The scrape was partial (${pages} pages). Some claims may be missing.`,
     banner: 'Preliminary screen:',
@@ -123,32 +135,31 @@ const en = {
     noneFound: 'None found',
     exampleDetected: 'Example detected',
     why: 'Why it was flagged',
-    verify: 'What to verify internally',
-    action: 'Suggested first action',
+    advice: 'General advice',
     of: (i: number, n: number) => `${i} of ${n}`,
     previous: 'Previous example',
     next: 'Next example',
     seeAll: (n: number) => `See all ${n} claims in this area`,
     details: 'Open details',
-    emptyArea: 'No relevant signal was detected in this area in the sampled pages.',
+    emptyArea: 'No relevant signal was detected in this area in the analysed pages.',
   },
 
   claims: {
     heading: 'Claim-level findings',
     count: (shown: number, total: number) => (shown === total ? `${total} ${total === 1 ? 'claim' : 'claims'}` : `${shown} of ${total} claims`),
     col: { status: 'Status', excerpt: 'Claim excerpt', reason: 'Reason for review', source: 'Source' },
-    none: 'No claims detected in the sampled pages.',
+    none: 'No claims detected in the analysed pages.',
     noMatch: 'No claims match these filters.',
     footnote: 'Each finding keeps its exact page URL, scrape date and surrounding text (open a row to see them). Page screenshots are not captured yet.',
   },
 
   how: {
     redBody: 'A public signal appears close to a prohibited or especially high-risk pattern, or the wording is so broad that rapid human review is advisable.',
-    yellowBody: "The claim may be acceptable, but its scope, baseline, evidence or consumer-facing explanation is not sufficiently clear from the sampled page.",
-    greenBody: 'No relevant risk signal was detected in the sampled material. Green is not certification of compliance and may change if other pages or offline materials are reviewed.',
+    yellowBody: "The claim may be acceptable, but its scope, baseline, evidence or consumer-facing explanation is not sufficiently clear from the analysed page.",
+    greenBody: 'No relevant risk signal was detected in the analysed pages. Green is not certification of compliance and may change if other pages or offline materials are reviewed.',
     rule: 'How colours are assigned:',
     ruleBody:
-      'each claim is assessed in the context of its page. It is red when the wording is close to a practice the EU rules ban outright (generic or absolute claims, self-made labels, offset-based climate neutrality) or so broad that a quick review is advisable, and yellow when it may be fine but needs clarifying or documenting. An area takes the colour of its most serious claim and is green when nothing was found. A claim that has not been assessed individually gets a simpler colour based on its type.',
+      'each claim is assessed in the context of its page. It is red when the wording is close to a practice the EU rules ban outright or so broad that a quick review is advisable (generic or absolute claims, "natural" without a definition, brand eco-slogans, vague supply-chain wording, offset-based climate neutrality, a whole product presented as green for one part, a legal requirement presented as a feature), and yellow when it may be fine but needs clarifying or documenting. An area takes the colour of its most serious claim and is green when nothing was found. A claim that has not been assessed individually gets a simpler colour based on its type.',
     scope: 'Scope of this screen:',
     scopeBody: (date: string) =>
       `public Italian-language website pages scraped on ${date}, not a complete crawl. The screen concerns consumer-facing commercial claims; context and evidence held internally by the firm were not available.`,
@@ -174,6 +185,7 @@ const en = {
     legalNote: 'Indicative mapping, not a legal assessment.',
     grayZone: 'Gray zone',
     category: 'Category',
+    more: 'More details',
   },
 
   notFound: {
@@ -181,16 +193,40 @@ const en = {
     body: "That page or firm doesn't exist.",
     back: 'Back to all firms',
   },
+
+  // The wording follows the notice drafted for the project (src/content/PRIVACY.it.md).
+  consent: {
+    label: 'Measurement notice',
+    body: 'With your consent we measure how the report is used, for the 2D4D research. We associate data such as sections opened, clicks to the sources, downloads, shares, active time of use and IP address with the report. For the analysis we link them to company data and, if the interviewee agreed, to the survey answers. You can read the report without measurement too, and change your choice from “Measurement preferences”. If you close this notice, you continue without measurement.',
+    notice: 'Privacy notice',
+    accept: 'I consent to measurement',
+    decline: 'Continue without measurement',
+    close: 'Close (continue without measurement)',
+  },
+
+  privacy: {
+    version: (v: number, date: string) => `Version ${v} · ${date}`,
+    choiceHeading: 'Measurement preferences',
+    choice: {
+      granted: 'You consented to the optional measurement.',
+      denied: 'You continue without measurement.',
+      none: 'You have not chosen yet.',
+    },
+    choiceNote: 'You can change this at any time. The report works the same either way.',
+  },
 }
 
 export type Messages = typeof en
 
 // "Confidenza", never "rischio" or "gravità" as a confidence label: confidence is not risk (PLAN §1).
 const it: Messages = {
-  appTitle: 'Dashboard dei claim aziendali',
+  appTitle: 'Dashboard delle affermazioni aziendali',
   disclaimer: 'Prototipo di ricerca. Rilevamento automatico, non una valutazione legale.',
+  footer: {
+    contacts: 'Contatti',
+  },
   loading: 'Caricamento',
-  nav: { methodology: 'Metodologia', lock: 'Blocca', language: 'Lingua' },
+  nav: { home: 'Inizio', university: 'Centro Euro-Mediterraneo sui Cambiamenti Climatici (CMCC), sito web', methodology: 'Metodologia', lock: 'Blocca', language: 'Lingua', privacy: 'Preferenze di misurazione', testMode: 'Tracciamento: modalità test' },
 
   gate: {
     prompt: 'Inserisci il codice di accesso per visualizzare i dati.',
@@ -202,6 +238,8 @@ const it: Messages = {
   errors: {
     fileTitle: 'Impossibile caricare i dati',
     dataTitle: 'Impossibile visualizzare i dati',
+    noFirmTitle: 'Apri il tuo link personale',
+    noFirm: 'Questo rapporto si apre con il link personale inviato a ciascuna impresa. Apri quel link e inserisci la passphrase ricevuta.',
     notFound: 'File dei dati non trovato (data/firms.enc).',
     invalidFile: 'Il file dei dati non è un file cifrato valido.',
     invalidJson: 'I dati decifrati non sono un JSON valido.',
@@ -212,14 +250,14 @@ const it: Messages = {
 
   areas: {
     generic: {
-      title: 'Claim generici o assoluti',
+      title: 'Affermazioni generiche o assolute',
       subtitle: 'Formulazioni ampie senza una qualificazione chiara',
-      guidance: 'Un claim ambientale dovrebbe indicare a quale beneficio si riferisce, e le prove dovrebbero essere facili da trovare per il consumatore.',
+      guidance: "Un'affermazione ambientale dovrebbe indicare a quale beneficio si riferisce, e le prove dovrebbero essere facili da trovare per il consumatore.",
     },
     scope: {
-      title: 'Ambito e precisione del claim',
+      title: "Ambito e precisione dell'affermazione",
       subtitle: 'Che cosa è coperto esattamente?',
-      guidance: "Un claim specifico dovrebbe chiarire al consumatore il prodotto, il processo, lo stabilimento e il perimetro ambientale a cui si riferisce.",
+      guidance: "Un'affermazione specifica dovrebbe chiarire al consumatore il prodotto, il processo, lo stabilimento e il perimetro ambientale a cui si riferisce.",
     },
     evidence: {
       title: 'Prove e confronti',
@@ -228,8 +266,8 @@ const it: Messages = {
     },
     labels: {
       title: 'Marchi e neutralità climatica',
-      subtitle: 'Certificazioni e claim basati sulla compensazione',
-      guidance: "Un marchio di sostenibilità dovrebbe basarsi su un sistema di certificazione o su un'autorità pubblica. I claim di neutralità climatica basati sulla compensazione non sono consentiti.",
+      subtitle: 'Certificazioni e affermazioni basate sulla compensazione',
+      guidance: "Un marchio di sostenibilità dovrebbe basarsi su un sistema di certificazione o su un'autorità pubblica. Le affermazioni di neutralità climatica basate sulla compensazione non sono consentite.",
     },
     future: {
       title: 'Prestazioni ambientali future',
@@ -237,16 +275,16 @@ const it: Messages = {
       guidance: 'Un obiettivo futuro dovrebbe essere accompagnato da un piano di attuazione dettagliato e pubblico e da verifiche indipendenti periodiche.',
     },
     other: {
-      title: 'Altri claim',
+      title: 'Altre affermazioni',
       subtitle: "Categorie non ancora associate a un'area",
-      guidance: "Questi claim usano una categoria che la dashboard non associa ancora a un'area. Vanno esaminati manualmente.",
+      guidance: "Queste affermazioni usano una categoria che la dashboard non associa ancora a un'area. Vanno esaminate manualmente.",
     },
   },
 
   light: {
     label: { red: 'Rosso', yellow: 'Giallo', green: 'Verde' },
-    action: { red: 'Da rivedere per primo', yellow: 'Da chiarire o documentare', green: 'Nessun segnale rilevato' },
-    tag: { red: 'Rosso · rivedere per primo', yellow: 'Giallo · chiarire', green: 'Verde · nessun segnale' },
+    action: { red: 'Da rivedere per primo', yellow: 'Da chiarire o documentare', green: 'Nessuna affermazione rilevata' },
+    tag: { red: 'Rosso · rivedere per primo', yellow: 'Giallo · chiarire', green: 'Verde · nessuna affermazione' },
     filter: 'Filtro stato',
     heading: 'Stato',
   },
@@ -272,7 +310,7 @@ const it: Messages = {
   home: {
     title: 'Aziende',
     search: "Cerca per ID o nome dell'azienda",
-    col: { id: 'ID azienda', name: 'Nome azienda', website: 'Sito web', claims: 'Claim', review: 'Aree da rivedere', scraped: 'Scansione' },
+    col: { id: 'ID azienda', name: 'Nome azienda', website: 'Sito web', claims: 'Affermazioni', review: 'Aree da rivedere', scraped: 'Scansione' },
     noMatch: (q) => `Nessuna azienda corrisponde a "${q}".`,
     showing: (from, to, total) => `Aziende ${from}–${to} di ${total}`,
     sortNote: 'Ordinate per aree rosse, poi per aree gialle.',
@@ -284,13 +322,20 @@ const it: Messages = {
 
   firm: {
     allFirms: '← Tutte le aziende',
-    eyebrow: 'Screening dei claim ambientali',
-    sample: 'Campione del sito pubblico',
+    eyebrow: 'Screening delle affermazioni ambientali',
+    sample: 'Pagine analizzate dal sito pubblico',
+    share: {
+      button: 'Condividi',
+      title: (name) => `Report sulle affermazioni ambientali: ${name}`,
+      text: "Report sulle affermazioni ambientali trovate sul sito dell'azienda. Per aprirlo serve il codice di accesso.",
+      copied: 'Link copiato',
+      failed: 'Impossibile copiare il link',
+    },
     noCrawl: 'Nessuna scansione riuscita finora.',
-    partial: (pages) => `La scansione è stata parziale (${pages} pagine). Alcuni claim potrebbero mancare.`,
+    partial: (pages) => `La scansione è stata parziale (${pages} pagine). Alcune affermazioni potrebbero mancare.`,
     banner: 'Screening preliminare:',
     bannerBody: 'i colori indicano dove può essere utile una revisione umana. Non stabiliscono la conformità o la non conformità legale.',
-    tabs: { overview: 'Panoramica', claims: 'Esempi di claim', how: 'Come leggerlo' },
+    tabs: { overview: 'Panoramica', claims: 'Esempi di affermazioni', how: 'Come leggerlo' },
   },
 
   overview: {
@@ -302,38 +347,37 @@ const it: Messages = {
     examples: (n) => `${n} ${n === 1 ? 'esempio' : 'esempi'}`,
     noneFound: 'Nessuno trovato',
     exampleDetected: 'Esempio rilevato',
-    why: 'Perché è stato segnalato',
-    verify: 'Cosa verificare internamente',
-    action: 'Prima azione suggerita',
+    why: 'Perché è stata segnalata',
+    advice: 'Consiglio generale',
     of: (i, n) => `${i} di ${n}`,
     previous: 'Esempio precedente',
     next: 'Esempio successivo',
-    seeAll: (n) => `Vedi tutti i ${n} claim di quest'area`,
+    seeAll: (n) => `Vedi tutte le ${n} affermazioni di quest'area`,
     details: 'Apri i dettagli',
-    emptyArea: "Nelle pagine campionate non è stato rilevato alcun segnale rilevante in quest'area.",
+    emptyArea: "Nelle pagine analizzate non è stata rilevata alcuna affermazione rilevante in quest'area.",
   },
 
   claims: {
-    heading: 'Risultati per singolo claim',
-    count: (shown, total) => (shown === total ? `${total} claim` : `${shown} claim su ${total}`),
-    col: { status: 'Stato', excerpt: 'Estratto del claim', reason: 'Motivo della revisione', source: 'Fonte' },
-    none: 'Nessun claim rilevato nelle pagine campionate.',
-    noMatch: 'Nessun claim corrisponde a questi filtri.',
+    heading: 'Risultati per singola affermazione',
+    count: (shown, total) => (shown === total ? `${total} ${total === 1 ? 'affermazione' : 'affermazioni'}` : `${shown} affermazioni su ${total}`),
+    col: { status: 'Stato', excerpt: "Estratto dell'affermazione", reason: 'Motivo della revisione', source: 'Fonte' },
+    none: 'Nessuna affermazione rilevata nelle pagine analizzate.',
+    noMatch: 'Nessuna affermazione corrisponde a questi filtri.',
     footnote: "Per ogni risultato si conservano l'URL esatto della pagina, la data della scansione e il testo circostante (apri una riga per vederli). Le schermate delle pagine non sono ancora acquisite.",
   },
 
   how: {
-    redBody: 'Un segnale pubblico appare vicino a una pratica vietata o particolarmente a rischio, oppure la formulazione è così ampia che è consigliabile una rapida revisione umana.',
-    yellowBody: "Il claim può essere accettabile, ma il suo ambito, la base di riferimento, le prove o la spiegazione rivolta al consumatore non sono sufficientemente chiari dalla pagina campionata.",
-    greenBody: 'Nel materiale campionato non è stato rilevato alcun segnale di rischio rilevante. Il verde non certifica la conformità e può cambiare se si esaminano altre pagine o materiali offline.',
+    redBody: "Un'affermazione pubblica appare vicina a una pratica vietata o particolarmente a rischio, oppure la formulazione è così ampia che è consigliabile una rapida revisione umana.",
+    yellowBody: "L'affermazione può essere accettabile, ma il suo ambito, la base di riferimento, le prove o la spiegazione rivolta al consumatore non sono sufficientemente chiari dalla pagina analizzata.",
+    greenBody: 'Nelle pagine analizzate non è stata rilevata alcuna affermazione con un rischio rilevante. Il verde non certifica la conformità e può cambiare se si esaminano altre pagine o materiali offline.',
     rule: 'Come vengono assegnati i colori:',
     ruleBody:
-      "ogni claim viene valutato nel contesto della sua pagina. È rosso quando la formulazione è vicina a una pratica che le norme UE vietano in assoluto (claim generici o assoluti, marchi autoprodotti, neutralità climatica basata sulla compensazione) o così ampia che è consigliabile una rapida revisione, e giallo quando può essere accettabile ma va chiarito o documentato. Un'area prende il colore del suo claim più serio ed è verde quando non è stato trovato nulla. Un claim non ancora valutato singolarmente riceve un colore più semplice, basato sul suo tipo.",
+      "ogni affermazione viene valutata nel contesto della sua pagina. È rossa quando la formulazione è vicina a una pratica che le norme UE vietano in assoluto o così ampia che è consigliabile una rapida revisione (affermazioni generiche o assolute, «naturale» senza definizione, slogan eco del marchio, filiera vaga, neutralità climatica basata sulla compensazione, l'intero prodotto presentato come green per una sola parte, un obbligo di legge presentato come caratteristica), e gialla quando può essere accettabile ma va chiarita o documentata. Un'area prende il colore della sua affermazione più seria ed è verde quando non è stato trovato nulla. Un'affermazione non ancora valutata singolarmente riceve un colore più semplice, basato sul suo tipo.",
     scope: 'Ambito di questo screening:',
     scopeBody: (date) =>
-      `pagine pubbliche in italiano del sito web, acquisite il ${date}; non una scansione completa. Lo screening riguarda i claim commerciali rivolti ai consumatori; il contesto e le prove in possesso dell'azienda non erano disponibili.`,
-    scopeNoDate: "pagine pubbliche in italiano del sito web. Lo screening riguarda i claim commerciali rivolti ai consumatori; il contesto e le prove in possesso dell'azienda non erano disponibili.",
-    future: "Le prestazioni ambientali future non vengono ancora rilevate in modo affidabile, quindi \"Nessuno trovato\" in quell'area può solo significare che nessun claim di questo tipo è stato individuato.",
+      `pagine pubbliche in italiano del sito web, acquisite il ${date}; non una scansione completa. Lo screening riguarda le affermazioni commerciali rivolte ai consumatori; il contesto e le prove in possesso dell'azienda non erano disponibili.`,
+    scopeNoDate: "pagine pubbliche in italiano del sito web. Lo screening riguarda le affermazioni commerciali rivolte ai consumatori; il contesto e le prove in possesso dell'azienda non erano disponibili.",
+    future: "Le prestazioni ambientali future non vengono ancora rilevate in modo affidabile, quindi \"Nessuno trovato\" in quell'area può solo significare che nessuna affermazione di questo tipo è stata individuata.",
     methodology: 'Metodologia completa',
   },
 
@@ -345,7 +389,7 @@ const it: Messages = {
   },
 
   drawer: {
-    details: 'Dettagli del claim',
+    details: "Dettagli dell'affermazione",
     close: 'Chiudi',
     context: 'Contesto',
     source: 'Fonte',
@@ -354,12 +398,33 @@ const it: Messages = {
     legalNote: 'Corrispondenza indicativa, non una valutazione legale.',
     grayZone: 'Zona grigia',
     category: 'Categoria',
+    more: 'Altri dettagli',
   },
 
   notFound: {
     title: 'Pagina non trovata',
     body: 'Questa pagina o azienda non esiste.',
     back: 'Torna a tutte le aziende',
+  },
+
+  consent: {
+    label: 'Avviso sulla misurazione',
+    body: 'Con il Suo consenso misuriamo l’uso del report per la ricerca 2D4D. Associamo al report dati come sezioni aperte, clic verso le fonti, download, condivisioni, tempo di utilizzo attivo e indirizzo IP. Per l’analisi li colleghiamo ai dati aziendali e, se l’intervistato vi ha acconsentito, alle risposte dell’indagine. Può consultare il report anche senza misurazione e cambiare scelta da «Preferenze di misurazione». Se chiude questo avviso, prosegue senza misurazione.',
+    notice: 'Informativa privacy',
+    accept: 'Acconsento alla misurazione',
+    decline: 'Continua senza misurazione',
+    close: 'Chiudi (prosegue senza misurazione)',
+  },
+
+  privacy: {
+    version: (v, date) => `Versione ${v} · ${date}`,
+    choiceHeading: 'Preferenze di misurazione',
+    choice: {
+      granted: 'Ha acconsentito alla misurazione facoltativa.',
+      denied: 'Prosegue senza misurazione.',
+      none: 'Non ha ancora scelto.',
+    },
+    choiceNote: 'Può cambiare la scelta in qualsiasi momento. Il report funziona allo stesso modo in entrambi i casi.',
   },
 }
 
