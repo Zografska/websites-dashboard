@@ -37,3 +37,21 @@ analytics_exports/
 __pycache__/
 .pytest_cache/
 po-review/
+
+# Python (pipeline/)
+.venv/
+
+# Original product-listing prompt (kept locally, lives in the detector project)
+pipeline/llm/prompts/ECGT_CLAIM_CLASSIFIER_PROMPT_products.md
+
+# Spreadsheets, slides and documents (shared outside the repo)
+*.tsv
+*.xlsx
+*.xls
+*.ods
+*.gsheet
+*.pdf
+*.pptx
+*.ppt
+*.key
+*.docx
