@@ -259,7 +259,7 @@ test.describe('tracking on', () => {
     await page.getByTestId('area-panel').getByRole('button', { name: /^See all/ }).click()
     await page.getByRole('button', { name: 'Red', exact: true }).click()
     await page.getByRole('button', { name: 'Clear filters' }).first().click()
-    await page.getByRole('tab', { name: 'How to read it' }).click()
+    await page.getByRole('tab', { name: 'Dashboard guidelines' }).click()
     await page.getByRole('link', { name: 'Full methodology' }).click()
     await expect.poll(posthog.names, { timeout: 10_000 }).toContain('methodology_viewed')
     const names = posthog.names()

@@ -93,7 +93,7 @@ Each firm's summary reads *"n of 5 areas merit review"*. There is deliberately n
 
 - **Overview:** how many of the five areas merit review, the colour of each area, and for the selected area an example claim with its reason and the general advice for its category.
 - **Claim examples:** every claim with its colour, a short reason for review and its source page. Filter by area or colour, and open a claim for its surrounding text, full URL, scrape date and legal reference.
-- **How to read it:** what each colour means and what the screen covers.
+- **Dashboard guidelines:** what each colour means and what the screen covers.
 
 Claim text is shown in the original Italian and not translated, because the exact wording is what matters.
 

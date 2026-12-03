@@ -95,7 +95,7 @@ Il riepilogo di ogni azienda indica *"n aree su 5 meritano una revisione"*. Non 
 
 - **Panoramica:** quante delle cinque aree meritano una revisione, il colore di ogni area e, per l'area selezionata, un'affermazione di esempio con il suo motivo e il consiglio generale per la sua categoria.
 - **Esempi di affermazioni:** tutte le affermazioni con il loro colore, un breve motivo della revisione e la pagina di origine. Puoi filtrare per area o colore, e aprire un'affermazione per vedere il testo circostante, l'URL completo, la data della scansione e il riferimento normativo.
-- **Come leggerlo:** che cosa significa ogni colore e che cosa copre lo screening.
+- **Guida alla dashboard:** che cosa significa ogni colore e che cosa copre lo screening.
 
 Il testo delle affermazioni è mostrato nella versione originale italiana e non viene tradotto, perché conta la formulazione esatta.
 

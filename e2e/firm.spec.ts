@@ -104,13 +104,24 @@ test.describe('claim examples', () => {
 test.describe('how to read it', () => {
   test('explains the three colours and the scope', async ({ page }) => {
     await openUnlocked(page, '#/firm/F001')
-    await page.getByRole('tab', { name: 'How to read it' }).click()
+    await page.getByRole('tab', { name: 'Dashboard guidelines' }).click()
     await expect(page).toHaveURL(/tab=how/)
     const how = page.getByTestId('how-to-read')
     await expect(how.getByRole('heading', { name: 'Red · review first' })).toBeVisible()
     await expect(how.getByRole('heading', { name: 'Yellow · clarify' })).toBeVisible()
     await expect(how.getByRole('heading', { name: 'Green · no signal found' })).toBeVisible()
     await expect(how).toContainText('Scope of this screen:')
+    await expect(how.getByTestId('guide-download')).toHaveAttribute('href', /docs\/guida-alla-dashboard\.pdf$/)
+  })
+
+  test('the dashboard guide downloads from the firm page', async ({ page, request }) => {
+    await openUnlocked(page, '#/firm/F001')
+    const guide = page.getByRole('link', { name: 'Dashboard guidelines' })
+    await expect(guide).toBeVisible()
+    const href = await guide.getAttribute('href')
+    const res = await request.get(href!)
+    expect(res.ok()).toBe(true)
+    expect(res.headers()['content-type']).toContain('pdf')
   })
 })
 

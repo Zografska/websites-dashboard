@@ -91,7 +91,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { state, unlock, lock } = useDataState();
   const t = useT();
   // The privacy notice must be readable without the passphrase (ANALYTICS_SPEC §5.3).
-  const { pathname } = useLocation();
+  const { pathname, search, state: routeState } = useLocation();
   const open =
     (ANALYTICS_ENABLED && pathname === "/privacy") ||
     (PER_FIRM && state.status === "no-firm" && pathname === "/methodology");
@@ -127,6 +127,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
             <Link
               to="/methodology"
+              // Lets the methodology link back here; on the methodology itself, keep where it came from.
+              state={pathname === "/methodology" ? routeState : { from: pathname + search }}
               className="text-brand-foreground/85 outline-brand-foreground hover:text-brand-foreground"
             >
               {t.nav.methodology}

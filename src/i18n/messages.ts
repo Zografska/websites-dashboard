@@ -122,7 +122,8 @@ const en = {
     partial: (pages: number) => `The scrape was partial (${pages} pages). Some claims may be missing.`,
     banner: 'Preliminary screen:',
     bannerBody: 'colours indicate where a human review may be useful. They do not establish legal compliance or non-compliance.',
-    tabs: { overview: 'Overview', claims: 'Claim examples', how: 'How to read it' },
+    tabs: { overview: 'Overview', claims: 'Claim examples', how: 'Dashboard guidelines' },
+    guide: 'Dashboard guidelines',
   },
 
   overview: {
@@ -166,6 +167,12 @@ const en = {
     scopeNoDate: 'public Italian-language website pages. The screen concerns consumer-facing commercial claims; context and evidence held internally by the firm were not available.',
     future: 'Future environmental performance is not reliably detected yet, so "None found" in that area may only mean that no such claim was picked up.',
     methodology: 'Full methodology',
+    download: 'Download the report guide (PDF, in Italian)',
+  },
+
+  methodologyPage: {
+    backToReport: '← Back to the report',
+    backHome: '← Back to home',
   },
 
   filters: {
@@ -335,7 +342,8 @@ const it: Messages = {
     partial: (pages) => `La scansione è stata parziale (${pages} pagine). Alcune affermazioni potrebbero mancare.`,
     banner: 'Screening preliminare:',
     bannerBody: 'i colori indicano dove può essere utile una revisione umana. Non stabiliscono la conformità o la non conformità legale.',
-    tabs: { overview: 'Panoramica', claims: 'Esempi di affermazioni', how: 'Come leggerlo' },
+    tabs: { overview: 'Panoramica', claims: 'Esempi di affermazioni', how: 'Guida alla dashboard' },
+    guide: 'Guida alla dashboard',
   },
 
   overview: {
@@ -379,6 +387,12 @@ const it: Messages = {
     scopeNoDate: "pagine pubbliche in italiano del sito web. Lo screening riguarda le affermazioni commerciali rivolte ai consumatori; il contesto e le prove in possesso dell'azienda non erano disponibili.",
     future: "Le prestazioni ambientali future non vengono ancora rilevate in modo affidabile, quindi \"Nessuno trovato\" in quell'area può solo significare che nessuna affermazione di questo tipo è stata individuata.",
     methodology: 'Metodologia completa',
+    download: 'Scarica la guida al report (PDF)',
+  },
+
+  methodologyPage: {
+    backToReport: '← Torna al report',
+    backHome: '← Torna alla pagina iniziale',
   },
 
   filters: {

@@ -51,6 +51,8 @@ pipeline/llm/prompts/ECGT_CLAIM_CLASSIFIER_PROMPT_products.md
 *.ods
 *.gsheet
 *.pdf
+# The dashboard guide is served to every firm.
+!public/docs/*.pdf
 *.pptx
 *.ppt
 *.key

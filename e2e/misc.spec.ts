@@ -12,6 +12,21 @@ test.describe('methodology and not found', () => {
     await expect(page).toHaveTitle('Methodology · Firm Claims Dashboard')
   })
 
+  test('the methodology links back to the page that opened it', async ({ page }) => {
+    await openUnlocked(page, '#/firm/F001?tab=how')
+    await page.getByRole('link', { name: 'Full methodology' }).click()
+    await expect(page.getByTestId('methodology-back')).toHaveCount(2)
+    await page.getByTestId('methodology-back').first().click()
+    await expect(page).toHaveURL(/#\/firm\/F001\?tab=how$/)
+    await expect(page.getByTestId('how-to-read')).toBeVisible()
+  })
+
+  test('the methodology opened directly links back home', async ({ page }) => {
+    await openUnlocked(page, '#/methodology')
+    await page.getByTestId('methodology-back').first().click()
+    await expect(page.getByTestId('firm-row').first()).toBeVisible()
+  })
+
   test('external links open in a new tab', async ({ page }) => {
     await openUnlocked(page, '#/methodology')
     const link = page.locator('article a[href^="https://www.normattiva.it"]')

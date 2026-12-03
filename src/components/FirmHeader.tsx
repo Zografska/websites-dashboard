@@ -1,9 +1,10 @@
-import { Share2Icon, TriangleAlertIcon } from 'lucide-react'
+import { FileDownIcon, Share2Icon, TriangleAlertIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useLocale, useT } from '@/i18n/context'
 import { track } from '@/lib/analytics'
 import { getLatestCrawl } from '@/lib/derive'
+import { GUIDE_FILENAME, GUIDE_URL } from '@/lib/guide'
 import { formatDate, hostname } from '@/lib/format'
 import { reportLink, shareLink, type ShareOutcome } from '@/lib/share'
 import type { Firm } from '@/lib/types'
@@ -76,6 +77,12 @@ function ShareButton({ firm }: { firm: Firm }) {
       <span role="status" className="text-xs text-muted-foreground empty:hidden" data-testid="share-status">
         {status && t.firm.share[status]}
       </span>
+      <Button variant="outline" size="sm" asChild>
+        <a href={GUIDE_URL} download={GUIDE_FILENAME} data-testid="guide-button">
+          <FileDownIcon aria-hidden />
+          {t.firm.guide}
+        </a>
+      </Button>
       <Button variant="outline" size="sm" onClick={() => void share()} data-testid="share-button">
         <Share2Icon aria-hidden />
         {t.firm.share.button}

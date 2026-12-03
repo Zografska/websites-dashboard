@@ -1,7 +1,8 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useLocale, useT } from '@/i18n/context'
 import { getLatestCrawl } from '@/lib/derive'
 import { formatDate } from '@/lib/format'
+import { GUIDE_FILENAME, GUIDE_URL } from '@/lib/guide'
 import type { AreaLight, Firm } from '@/lib/types'
 import { lightTextColor } from './lightStyle'
 
@@ -9,6 +10,7 @@ export function HowToRead({ firm, futureFound }: { firm: Firm; futureFound: bool
   const t = useT()
   const { locale } = useLocale()
   const latest = getLatestCrawl(firm)
+  const { pathname, search } = useLocation()
   const cards: [AreaLight, string][] = [
     ['red', t.how.redBody],
     ['yellow', t.how.yellowBody],
@@ -35,9 +37,14 @@ export function HowToRead({ firm, futureFound }: { firm: Firm; futureFound: bool
         </p>
         {!futureFound && <p>{t.how.future}</p>}
         <p>
-          <Link to="/methodology" className="text-foreground underline underline-offset-4">
+          <Link to="/methodology" state={{ from: pathname + search }} className="text-foreground underline underline-offset-4">
             {t.how.methodology} →
           </Link>
+        </p>
+        <p>
+          <a href={GUIDE_URL} download={GUIDE_FILENAME} className="text-foreground underline underline-offset-4" data-testid="guide-download">
+            {t.how.download} ↓
+          </a>
         </p>
       </div>
     </div>
